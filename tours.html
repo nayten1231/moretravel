@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Туры - Море Тревел</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="tours.html" class="active">Туры</a></li>
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="team.html">Сотрудники</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="authActions">
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline-light">Вход</a>
+                <a href="register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+            <div id="userMenu" style="display: none; align-items: center; gap: 15px;">
+                <span id="userNameDisplay" style="color: #fff; font-weight: 500;"></span>
+                <a href="profile.html" class="btn btn-outline-light" style="padding: 6px 18px;">Профиль</a>
+                <a href="javascript:void(0)" onclick="logoutUser()" class="btn btn-outline-light" style="padding: 6px 18px; border-color: #e74c3c; color: #e74c3c;">Выйти</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Каталог <span>туров</span></h1>
+
+        <div class="filter-section">
+            <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или стране...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="russia">Россия</button>
+                <button class="filter-btn" data-filter="turkey">Турция</button>
+                <button class="filter-btn" data-filter="uae">ОАЭ</button>
+                <button class="filter-btn" data-filter="egypt">Египет</button>
+                <button class="filter-btn" data-filter="thailand">Таиланд</button>
+                <button class="filter-btn" data-filter="spain">Испания</button>
+                <button class="filter-btn" data-filter="cyprus">Кипр</button>
+                <button class="filter-btn" data-filter="abkhazia">Абхазия</button>
+            </div>
+            <div class="sort-buttons">
+                <button class="sort-btn" data-sort="asc">↑ Дешёвые</button>
+                <button class="sort-btn" data-sort="desc">↓ Дорогие</button>
+            </div>
+        </div>
+
+        <div class="tour-count">Найдено туров: <span id="tourCountDisplay">0</span></div>
+        <div class="tours-grid" id="toursContainer"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+    let currentFilter = 'all';
+    let currentSort = 'none';
+
+    function renderTours() {
+        let filtered = toursData;
+        if (currentFilter !== 'all') {
+            filtered = filtered.filter(t => t.type === currentFilter);
+        }
+        if (currentSort === 'asc') {
+            filtered.sort((a, b) => a.price - b.price);
+        } else if (currentSort === 'desc') {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+
+        const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+        if (searchQuery) {
+            filtered = filtered.filter(t =>
+                t.name.toLowerCase().includes(searchQuery) ||
+                t.description.toLowerCase().includes(searchQuery)
+            );
+        }
+
+        const container = document.getElementById('toursContainer');
+        container.innerHTML = filtered.map(tour => renderTourCard(tour)).join('');
+        document.getElementById('tourCountDisplay').textContent = filtered.length;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderTours();
+        });
+    });
+
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentSort = btn.dataset.sort;
+            renderTours();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderTours);
+
+    renderTours();
+
+    
+    function updateUI() {
+        const savedUser = localStorage.getItem('currentUser');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+
+        if (savedUser) {
+            const user = JSON.parse(savedUser);
+            if (authButtons) authButtons.style.display = 'none';
+            if (userMenu) userMenu.style.display = 'flex';
+            if (userNameDisplay) userNameDisplay.textContent = 'Привет, ' + user.name + '!';
+        } else {
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userMenu) userMenu.style.display = 'none';
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('currentUser');
+        updateUI();
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUI);
+
+    
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>

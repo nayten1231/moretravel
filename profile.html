@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - Море Тревел</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="tours.html">Туры</a></li>
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="team.html">Сотрудники</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn btn-outline-light">Вход</a>
+            <a href="register.html" class="btn btn-primary">Регистрация</a>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="profile-container">
+            <h1>Личный кабинет</h1>
+            <div class="user-info">
+                <div class="name" id="userName"></div>
+                <div class="email" id="userEmail"></div>
+            </div>
+            <hr>
+            <h3>Мои бронирования</h3>
+            <div class="total-bookings">Всего бронирований: <span id="bookingCount">0</span></div>
+            <div id="bookingsList"></div>
+            <button onclick="logout()" class="btn btn-outline" style="margin-top:20px;">Выйти</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script>
+    
+    function checkSession() {
+        const savedUser = localStorage.getItem('currentUser');
+        if (!savedUser) {
+            window.location.href = 'login.html';
+            return null;
+        }
+        return JSON.parse(savedUser);
+    }
+
+    const currentUser = checkSession();
+    if (currentUser) {
+        document.getElementById('userName').textContent = 'Добро пожаловать, ' + currentUser.name + '!';
+        document.getElementById('userEmail').textContent = currentUser.email;
+    }
+
+    function logout() {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+    }
+
+    function renderBookings() {
+        const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        const currentUserEmail = currentUser ? currentUser.email : null;
+        let userBookings = bookings;
+        if (currentUserEmail) {
+            userBookings = bookings.filter(b => b.email === currentUserEmail);
+        }
+
+        const container = document.getElementById('bookingsList');
+        const countSpan = document.getElementById('bookingCount');
+
+        if (userBookings.length === 0) {
+            container.innerHTML = '<div class="no-bookings">У вас пока нет бронирований.</div>';
+            countSpan.textContent = '0';
+            return;
+        }
+
+        countSpan.textContent = userBookings.length;
+        userBookings.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        container.innerHTML = userBookings.map(booking => `
+            <div class="booking-item">
+                <div class="info">
+                    <strong>${booking.tour}</strong>
+                    <div style="font-size: 0.9rem; color: #555;">
+                        ${booking.name} | ${booking.phone}
+                        ${booking.email ? ' | ' + booking.email : ''}
+                    </div>
+                    <div style="font-size: 0.85rem; color: #777;">
+                        ${booking.persons || 1} чел. | ${booking.date || 'Дата не указана'}
+                        ${booking.wishes && booking.wishes !== 'Без пожеланий' ? ' | ' + booking.wishes : ''}
+                    </div>
+                    <div class="date">Создано: ${new Date(booking.createdAt).toLocaleString('ru-RU')}</div>
+                </div>
+                <div class="status">${booking.status || 'Новое'}</div>
+            </div>
+        `).join('');
+    }
+
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('DOMContentLoaded', renderBookings);
+</script>
+</body>
+</html>

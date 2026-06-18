@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Море Тревел - Туристическое агентство</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="tours.html">Туры</a></li>
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="team.html">Сотрудники</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="authActions">
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline-light">Вход</a>
+                <a href="register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+            <div id="userMenu" style="display: none; align-items: center; gap: 15px;">
+                <span id="userNameDisplay" style="color: #fff; font-weight: 500;"></span>
+                <a href="profile.html" class="btn btn-outline-light" style="padding: 6px 18px;">Профиль</a>
+                <a href="javascript:void(0)" onclick="logoutUser()" class="btn btn-outline-light" style="padding: 6px 18px; border-color: #e74c3c; color: #e74c3c;">Выйти</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Откройте мир с <span>Море Тревел</span></h1>
+        <p>Индивидуальные туры, горящие путёвки, отдых по всему миру</p>
+        <a href="tours.html" class="btn btn-primary btn-large">Подобрать тур</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Акции и <span>спецпредложения</span></h2>
+        <div class="promotions-grid">
+            <div class="promo-card">
+                <span class="promo-badge">-20%</span>
+                <h3>Раннее бронирование</h3>
+                <p>Скидка 20% на все туры при бронировании за 60 дней до вылета</p>
+            </div>
+            <div class="promo-card">
+                <span class="promo-badge">Подарок</span>
+                <h3>Бесплатная страховка</h3>
+                <p>При бронировании тура от 7 дней — страховка в подарок</p>
+            </div>
+            <div class="promo-card">
+                <span class="promo-badge">Горящий тур</span>
+                <h3>Турция от 35 000 ₽</h3>
+                <p>Горящие путёвки в Турцию на ближайшие даты</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Популярные <span>направления</span></h2>
+        <div class="tours-grid" id="popularTours"></div>
+        <div class="text-center" style="margin-top:30px;">
+            <a href="tours.html" class="btn btn-outline">Смотреть все туры →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Новости <span>компании</span></h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <span class="news-date">15 мая 2026</span>
+                <h3>Новые туры на Мальдивы</h3>
+                <p>Эксклюзивные предложения на Мальдивы с прямым перелётом из Екатеринбурга</p>
+            </div>
+            <div class="news-card">
+                <span class="news-date">10 мая 2026</span>
+                <h3>Расширение штата</h3>
+                <p>В компанию пришли новые менеджеры по бронированию и авиакассиры</p>
+            </div>
+            <div class="news-card">
+                <span class="news-date">5 мая 2026</span>
+                <h3>Скидка на круизы</h3>
+                <p>Специальное предложение на речные круизы по России до 30 июня</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section benefits">
+    <div class="container">
+        <h2 class="section-title">Почему <span>выбирают нас</span></h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>Индивидуальный подход</h3>
+                <p>Подберём тур под ваш бюджет и пожелания</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Лучшие цены</h3>
+                <p>Работаем напрямую с туроператорами</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Поддержка 24/7</h3>
+                <p>На связи на протяжении всего отпуска</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Помощь с документами</h3>
+                <p>Оформление виз и страховок</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const popularTours = toursData.slice(0, 6);
+        const container = document.getElementById('popularTours');
+        if (container) {
+            container.innerHTML = popularTours.map(tour => renderTourCard(tour)).join('');
+        }
+    });
+
+    function updateUI() {
+        const savedUser = localStorage.getItem('currentUser');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+
+        if (savedUser) {
+            const user = JSON.parse(savedUser);
+            if (authButtons) authButtons.style.display = 'none';
+            if (userMenu) userMenu.style.display = 'flex';
+            if (userNameDisplay) userNameDisplay.textContent = 'Привет, ' + user.name + '!';
+        } else {
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userMenu) userMenu.style.display = 'none';
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('currentUser');
+        updateUI();
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUI);
+
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>

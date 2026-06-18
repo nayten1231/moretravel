@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Море Тревел</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .booking-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: none;
+        }
+        .booking-success.show {
+            display: block;
+        }
+        .contact-form .error-message {
+            font-size: 0.85rem;
+            margin-top: -5px;
+            margin-bottom: 10px;
+            display: none;
+        }
+        .contact-form .error-message.show {
+            display: block;
+        }
+        .auth-alert {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ffc107;
+            display: none;
+        }
+        .auth-alert a {
+            color: #e67e22;
+            font-weight: 600;
+        }
+        .auth-alert a:hover {
+            color: #d35400;
+        }
+        .auth-alert.show {
+            display: block;
+        }
+        .booking-form-disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .booking-form-disabled .btn {
+            background: #ccc !important;
+            cursor: not-allowed !important;
+        }
+        .booking-form-disabled .btn:hover {
+            background: #ccc !important;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="tours.html">Туры</a></li>
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="team.html">Сотрудники</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="authActions">
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline-light">Вход</a>
+                <a href="register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+            <div id="userMenu" style="display: none; align-items: center; gap: 15px;">
+                <span id="userNameDisplay" style="color: #fff; font-weight: 500;"></span>
+                <a href="profile.html" class="btn btn-outline-light" style="padding: 6px 18px;">Профиль</a>
+                <a href="javascript:void(0)" onclick="logoutUser()" class="btn btn-outline-light" style="padding: 6px 18px; border-color: #e74c3c; color: #e74c3c;">Выйти</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Контакты</h1>
+
+        <div class="contacts-grid">
+            <div>
+                <h2>Свяжитесь с нами</h2>
+                <div class="contact-item"><strong>Адрес:</strong> Екатеринбург, ул. Белинского, 54 (офис 201)</div>
+                <div class="contact-item"><strong>Телефон:</strong> +7 (343) 378-73-33</div>
+                <div class="contact-item"><strong>Email:</strong> info@moretravel.ru</div>
+                <div class="contact-item"><strong>Режим работы:</strong> Пн-Пт 10:00–19:00, Сб 11:00–17:00</div>
+
+                <div class="map-container">
+                    <iframe 
+                        src="https://yandex.ru/map-widget/v1/?ll=60.615611%2C56.830359&z=17&pt=60.615611,56.830359,flag"
+                        width="100%" 
+                        height="350" 
+                        frameborder="0"
+                        style="border: 0; display: block;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>Быстрое бронирование</h2>
+
+                <div id="authAlert" class="auth-alert">
+                    Для бронирования тура необходимо <a href="login.html">войти</a> или <a href="register.html">зарегистрироваться</a>.
+                </div>
+
+                <div id="bookingSuccess" class="booking-success">
+                    Спасибо! Ваша заявка успешно отправлена. Менеджер свяжется с вами в ближайшее время.
+                </div>
+
+                <form id="bookingForm" novalidate>
+                    <input type="text" id="bookingName" placeholder="Ваше имя" required>
+                    <div class="error-message" id="bookingNameError">Имя должно содержать хотя бы 2 символа</div>
+
+                    <input type="tel" id="bookingPhone" placeholder="Телефон" required>
+                    <div class="error-message" id="bookingPhoneError">Введите корректный номер телефона</div>
+
+                    <input type="email" id="bookingEmail" placeholder="Email (необязательно)">
+                    <div class="error-message" id="bookingEmailError">Введите корректный email</div>
+
+                    <select id="bookingTour">
+                        <option value="">Выберите направление</option>
+                        <option value="Турция">Турция</option>
+                        <option value="Россия">Россия</option>
+                        <option value="ОАЭ">ОАЭ</option>
+                        <option value="Абхазия">Абхазия</option>
+                        <option value="Египет">Египет</option>
+                        <option value="Таиланд">Таиланд</option>
+                        <option value="Испания">Испания</option>
+                        <option value="Кипр">Кипр</option>
+                    </select>
+                    <div class="error-message" id="bookingTourError">Выберите направление</div>
+
+                    <input type="number" id="bookingPersons" placeholder="Количество человек" min="1" value="2">
+                    <input type="date" id="bookingDate">
+                    <textarea id="bookingWishes" placeholder="Дополнительные пожелания" rows="4"></textarea>
+
+                    <button type="submit" class="btn btn-primary" id="submitBookingBtn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script>
+    function isUserLoggedIn() {
+        const user = localStorage.getItem('currentUser');
+        return user !== null && user !== 'null' && user !== 'undefined';
+    }
+
+    function getCurrentUser() {
+        try {
+            return JSON.parse(localStorage.getItem('currentUser') || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    function updateBookingFormState() {
+        const isLoggedIn = isUserLoggedIn();
+        const alert = document.getElementById('authAlert');
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBookingBtn');
+
+        if (isLoggedIn) {
+            alert.classList.remove('show');
+            form.classList.remove('booking-form-disabled');
+            submitBtn.disabled = false;
+        } else {
+            alert.classList.add('show');
+            form.classList.add('booking-form-disabled');
+            submitBtn.disabled = true;
+        }
+    }
+
+    function validateName(name) {
+        return name.trim().length >= 2;
+    }
+
+    function validatePhone(phone) {
+        const cleaned = phone.replace(/[\s\-()]/g, '');
+        return cleaned.length >= 10 && /[\d+]/.test(cleaned);
+    }
+
+    function validateEmail(email) {
+        if (email === '') return true;
+        return email.includes('@') && email.includes('.');
+    }
+
+    function showError(errorId) {
+        document.getElementById(errorId).classList.add('show');
+    }
+
+    function hideError(errorId) {
+        document.getElementById(errorId).classList.remove('show');
+    }
+
+    function saveBooking(bookingData) {
+        const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        bookingData.id = Date.now();
+        bookingData.status = 'Новое';
+        bookingData.createdAt = new Date().toISOString();
+        bookings.push(bookingData);
+        localStorage.setItem('bookings', JSON.stringify(bookings));
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!isUserLoggedIn()) {
+            alert('Для бронирования тура необходимо войти в аккаунт.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const name = document.getElementById('bookingName').value.trim();
+        const phone = document.getElementById('bookingPhone').value.trim();
+        const email = document.getElementById('bookingEmail').value.trim();
+        const tour = document.getElementById('bookingTour').value;
+        const persons = document.getElementById('bookingPersons').value;
+        const date = document.getElementById('bookingDate').value;
+        const wishes = document.getElementById('bookingWishes').value.trim();
+
+        let isValid = true;
+
+        if (!validateName(name)) {
+            showError('bookingNameError');
+            isValid = false;
+        } else {
+            hideError('bookingNameError');
+        }
+
+        if (!validatePhone(phone)) {
+            showError('bookingPhoneError');
+            isValid = false;
+        } else {
+            hideError('bookingPhoneError');
+        }
+
+        if (email !== '' && !validateEmail(email)) {
+            showError('bookingEmailError');
+            isValid = false;
+        } else {
+            hideError('bookingEmailError');
+        }
+
+        if (!tour) {
+            showError('bookingTourError');
+            isValid = false;
+        } else {
+            hideError('bookingTourError');
+        }
+
+        if (!isValid) return;
+
+        const currentUser = getCurrentUser();
+        const userEmail = email || (currentUser ? currentUser.email : '');
+
+        const bookingData = {
+            name: name,
+            phone: phone,
+            email: userEmail,
+            tour: tour,
+            persons: parseInt(persons) || 1,
+            date: date || 'Дата не указана',
+            wishes: wishes || 'Без пожеланий'
+        };
+
+        saveBooking(bookingData);
+
+        const successDiv = document.getElementById('bookingSuccess');
+        successDiv.classList.add('show');
+        this.reset();
+
+        setTimeout(() => {
+            successDiv.classList.remove('show');
+        }, 5000);
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').value = today;
+    });
+
+    document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm textarea').forEach(el => {
+        el.addEventListener('input', function() {
+            const errorId = this.id + 'Error';
+            if (document.getElementById(errorId)) {
+                document.getElementById(errorId).classList.remove('show');
+            }
+        });
+    });
+
+    document.getElementById('bookingTour').addEventListener('change', function() {
+        const errorId = this.id + 'Error';
+        document.getElementById(errorId).classList.remove('show');
+    });
+
+    function updateUI() {
+        const savedUser = localStorage.getItem('currentUser');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+
+        if (savedUser && savedUser !== 'null' && savedUser !== 'undefined') {
+            try {
+                const user = JSON.parse(savedUser);
+                if (authButtons) authButtons.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+                if (userNameDisplay) userNameDisplay.textContent = 'Привет, ' + user.name + '!';
+            } catch {
+                if (authButtons) authButtons.style.display = 'flex';
+                if (userMenu) userMenu.style.display = 'none';
+            }
+        } else {
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userMenu) userMenu.style.display = 'none';
+        }
+        updateBookingFormState();
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('currentUser');
+        updateUI();
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateUI();
+
+        const dateInput = document.getElementById('bookingDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'currentUser') {
+                updateBookingFormState();
+            }
+        });
+    });
+
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>

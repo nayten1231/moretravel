@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сотрудники - Море Тревел</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== КРУГЛЫЕ КАРТОЧКИ СОТРУДНИКОВ ===== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            justify-items: center;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #e67e22;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        .team-card h3 {
+            color: #1a1a1a;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .team-card .position {
+            color: #e67e22;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .team-card .department {
+            color: #888;
+            font-size: 0.65rem;
+            margin: 3px 0;
+        }
+
+        .team-card .phone {
+            color: #555;
+            font-size: 0.6rem;
+            margin: 2px 0;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 25px;
+            }
+            .team-card {
+                width: 150px;
+                height: 150px;
+                padding: 15px;
+            }
+            .team-card h3 {
+                font-size: 0.75rem;
+            }
+            .team-card .position {
+                font-size: 0.6rem;
+            }
+            .team-card .department,
+            .team-card .phone {
+                font-size: 0.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="tours.html">Туры</a></li>
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="team.html" class="active">Сотрудники</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="authActions">
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline-light">Вход</a>
+                <a href="register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+            <div id="userMenu" style="display: none; align-items: center; gap: 15px;">
+                <span id="userNameDisplay" style="color: #fff; font-weight: 500;"></span>
+                <a href="profile.html" class="btn btn-outline-light" style="padding: 6px 18px;">Профиль</a>
+                <a href="javascript:void(0)" onclick="logoutUser()" class="btn btn-outline-light" style="padding: 6px 18px; border-color: #e74c3c; color: #e74c3c;">Выйти</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Наша <span>команда</span></h1>
+        <p style="text-align:center; color:#666; margin-bottom:40px;">Профессионалы, которые помогут выбрать идеальный отдых</p>
+
+        <div class="team-grid" id="teamContainer"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('teamContainer');
+        container.innerHTML = teamData.map(member => `
+            <div class="team-card">
+                <h3>${member.name}</h3>
+                <div class="position">${member.position}</div>
+                <div class="department">${member.department}</div>
+                <div class="phone">${member.phone}</div>
+            </div>
+        `).join('');
+    });
+
+    // ===== УПРАВЛЕНИЕ ИНТЕРФЕЙСОМ =====
+    function updateUI() {
+        const savedUser = localStorage.getItem('currentUser');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+
+        if (savedUser) {
+            const user = JSON.parse(savedUser);
+            if (authButtons) authButtons.style.display = 'none';
+            if (userMenu) userMenu.style.display = 'flex';
+            if (userNameDisplay) userNameDisplay.textContent = 'Привет, ' + user.name + '!';
+        } else {
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userMenu) userMenu.style.display = 'none';
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('currentUser');
+        updateUI();
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUI);
+
+    // ===== КНОПКА "НАВЕРХ" =====
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>

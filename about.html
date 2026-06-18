@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании - Море Тревел</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <a href="index.html">
+                <h1>Море Тревел</h1>
+                <p>Туристическое агентство в Екатеринбурге</p>
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="tours.html">Туры</a></li>
+                <li><a href="about.html" class="active">О компании</a></li>
+                <li><a href="team.html">Сотрудники</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="authActions">
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline-light">Вход</a>
+                <a href="register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+            <div id="userMenu" style="display: none; align-items: center; gap: 15px;">
+                <span id="userNameDisplay" style="color: #fff; font-weight: 500;"></span>
+                <a href="profile.html" class="btn btn-outline-light" style="padding: 6px 18px;">Профиль</a>
+                <a href="javascript:void(0)" onclick="logoutUser()" class="btn btn-outline-light" style="padding: 6px 18px; border-color: #e74c3c; color: #e74c3c;">Выйти</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">О компании <span>Море Тревел</span></h1>
+
+        <div class="about-content">
+            <h2>Кто мы</h2>
+            <p><strong>Море Тревел</strong> — туристическое агентство, основанное в 2010 году в Екатеринбурге. За годы работы мы помогли тысячам клиентов организовать идеальный отдых.</p>
+
+            <h2>Наша миссия</h2>
+            <p>Сделать путешествия доступными и комфортными для каждого. Мы подбираем туры индивидуально, учитывая все пожелания клиентов.</p>
+
+            <h2>Наши ценности</h2>
+            <div class="values-grid">
+                <div class="value-item"><h4>Надёжность</h4><p>Работаем только с проверенными туроператорами</p></div>
+                <div class="value-item"><h4>Индивидуальность</h4><p>Каждый клиент получает персональное предложение</p></div>
+                <div class="value-item"><h4>Открытость</h4><p>Честные цены без скрытых комиссий</p></div>
+            </div>
+
+            <h2>Почему нам доверяют</h2>
+            <ul>
+                <li>Работаем с ведущими туроператорами</li>
+                <li>Предлагаем лучшие цены на рынке</li>
+                <li>Оказываем полную поддержку на всех этапах</li>
+                <li>Помогаем с оформлением виз и страховок</li>
+                <li>На связи 24/7 во время вашего отпуска</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Море Тревел</h3><p>Туристическое агентство с 2010 года</p></div>
+            <div class="footer-col"><h3>Контакты</h3><p>Екатеринбург, ул. Белинского, 54</p><p>+7 (343) 378-73-33</p><p>info@moretravel.ru</p></div>
+            <div class="footer-col"><h3>Режим работы</h3><p>Пн-Пт: 10:00 – 19:00</p><p>Сб: 11:00 – 17:00</p><p>Вс: выходной</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Море Тревел — все права защищены</p></div>
+    </div>
+</footer>
+
+<button id="toTopBtn" title="Наверх">↑</button>
+
+<script>
+    
+    function updateUI() {
+        const savedUser = localStorage.getItem('currentUser');
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+
+        if (savedUser) {
+            const user = JSON.parse(savedUser);
+            if (authButtons) authButtons.style.display = 'none';
+            if (userMenu) userMenu.style.display = 'flex';
+            if (userNameDisplay) userNameDisplay.textContent = 'Привет, ' + user.name + '!';
+        } else {
+            if (authButtons) authButtons.style.display = 'flex';
+            if (userMenu) userMenu.style.display = 'none';
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('currentUser');
+        updateUI();
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUI);
+
+    
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            toTopBtn.style.display = 'flex';
+        } else {
+            toTopBtn.style.display = 'none';
+        }
+    });
+    toTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
